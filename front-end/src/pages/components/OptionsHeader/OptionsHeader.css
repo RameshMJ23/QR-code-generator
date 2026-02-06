@@ -1,0 +1,25 @@
+.navigation-div{
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  margin: 0px 12px;
+  align-items: center;
+}
+
+.type{
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+}
+
+.type.active{
+  color: blueviolet;
+  font-weight: bold;
+}
+
+.type.active div{
+  background-color: white;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  padding: 5px 15px;
+}

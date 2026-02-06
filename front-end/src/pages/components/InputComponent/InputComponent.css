@@ -1,0 +1,9 @@
+
+.input-name{
+  color: grey;
+  font-weight: bold;
+}
+
+.input-text-box{
+  max-width: 250px;
+}
