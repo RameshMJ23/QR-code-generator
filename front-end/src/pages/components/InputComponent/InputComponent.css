@@ -1,9 +1,20 @@
 
 .input-name{
-  color: grey;
+  color: rgb(95, 95, 95);
   font-weight: bold;
+  margin: 15px 0px 10px;
 }
 
 .input-text-box{
-  max-width: 250px;
+  max-width: 350px;
+  background-color: rgb(190, 190, 190);
+  color: black;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  outline: none;
+}
+
+input::placeholder{
+  color: black;
 }
