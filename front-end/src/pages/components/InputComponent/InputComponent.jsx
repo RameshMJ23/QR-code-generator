@@ -1,17 +1,26 @@
 import './InputComponent.css';
 
-function InputComponent({inputName, placeholder, inputValue, onValueChange}){
+function InputComponent({multiLine, inputName, placeholder, inputValue, onValueChange}){
   return (
     <>
-      <p className="input-name">
+      <p className="primary-heading">
         {inputName}
       </p>
-      <input 
-        value={inputValue}
-        placeholder={placeholder} 
-        className="input-text-box" 
-        onChange={onInputChange}
-      />
+      {
+        multiLine 
+          ? <textarea
+            className='multi-line-input'
+            rows={3}
+            placeholder={placeholder}
+            onChange={onInputChange}
+          />
+          : <input 
+            value={inputValue}
+            placeholder={placeholder} 
+            className="input-text-box" 
+            onChange={onInputChange}
+          />
+      }
     </>
   );
 

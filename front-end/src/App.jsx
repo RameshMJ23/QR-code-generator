@@ -2,7 +2,7 @@ import {Routes, Route} from 'react-router';
 
 import './App.css';
 import HomePage from './pages/HomePage';
-import TextPage from './pages/TextPage';
+import TextPage from './pages/TextPage/TextPage';
 import EmailPage from './pages/EmailPage';
 import PhonePage from './pages/PhonePage';
 import SmsPage from './pages/SmsPage';

@@ -6,6 +6,8 @@ import './HomePage.css';
 import OptionsHeader from './components/OptionsHeader/OptionsHeader';
 import QRCodeViewer from './components/QRCodeViewer/QRCodeViewer';
 import InputComponent from './components/InputComponent/InputComponent';
+import QRCodeAppearence from './components/QRcodeAppearence/QRCodeAppearence';
+import LogoComponent from './components/LogoComponent/LogoComponent';
 
 function HomePage(){
 
@@ -15,6 +17,14 @@ function HomePage(){
   const [color2, setColor2] = useState('#000000');
   const [bgColor, setBgColor] = useState('#ffffff');
   const [gradient, setGradient] = useState('linear');
+  const [previewLogo, setPreviewLogo] = useState(null);
+  const [qrConfigs, setQrConfigs] = useState({});
+
+  function generateQRConfig() {
+    setQrConfigs({
+      logo: previewLogo
+    });
+  }
 
   return <>
     <h1>QR code generator</h1>
@@ -28,55 +38,21 @@ function HomePage(){
             inputValue={url}
             onValueChange={setUrl}
           />
-          <p>QR code appearence</p>
-          <div className='color-options'>
-            <div className='color-option' onClick={() => {setColorOption("single")}}>
-              <input type='radio' checked={colorOption == "single"} onChange={() => {}}/>
-              <span className="color-option-text">Single color</span>
-            </div>
-            <div className='color-option' onClick={() => {setColorOption("gradient")}}>
-              <input type='radio' checked={colorOption == "gradient"} onChange={() => {}}/>
-              <span className="color-option-text">Color gradient</span>
-            </div>
-          </div>
-          <div className="color-selector-section">
-            <div className="color-container">
-              <input
-                type="color"
-                value={color1}
-                onChange={(e) => setColor1(e.target.value)}
-              />
-              <span style={{color:"black"}}>{color1}</span>
-            </div>
-            { colorOption == "gradient" &&
-              <div className="color-container">
-                <input
-                  type="color"
-                  value={color2}
-                  onChange={(e) => setColor2(e.target.value)}
-                />
-                <span style={{color:"black"}}>{color2}</span>
-              </div>
-            }
-          </div>
-          { colorOption == "gradient" &&
-            <div className='gradient-container'>
-              <span className='gradient-type'>Gradient type:</span>
-              <select className='gradient-selector' onChange={(e) => setGradient(e.target.value)}>
-                <option value="linear">Linear</option>
-                <option value="radial">Radial</option>
-              </select>
-            </div>
-          }
-          <p>Background color</p>
-          <div className="color-container">
-            <input
-              type="color"
-              value={bgColor}
-              onChange={(e) => setBgColor(e.target.value)}
-            />
-            <span style={{color:"black"}}>{bgColor}</span>
-          </div>
+          <QRCodeAppearence 
+            color1={color1} 
+            color2={color2} 
+            setColor1={setColor1} 
+            setColor2={setColor2}
+            colorOption={colorOption}
+            setColorOption={setColorOption}
+            setGradient={setGradient}
+            bgColor={bgColor}
+            setBgColor={setBgColor}
+          />
+          <LogoComponent 
+            setPreviewLogo={setPreviewLogo} 
+            previewLogo={previewLogo}
+          />
         </div>
         <QRCodeViewer 
           inputUrl={url} 
@@ -88,11 +64,12 @@ function HomePage(){
           bgColor={bgColor}
           gradientOption={colorOption == "gradient" 
             ? gradient
-            : null 
+            : null
           }
+          logo={previewLogo}
+          onGenerate={generateQRConfig}
         />
-      </div>
-      
+      </div>  
     </div>
   </>
 }

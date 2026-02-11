@@ -6,13 +6,18 @@ h1{
   flex: 1;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .type-container{
   flex: 1;
   display: flex;
+  height: 100%;
   flex-direction: row;
-  gap:0
+  gap:0;
 }
 
 .info-container{
@@ -22,8 +27,20 @@ h1{
   margin: 0px 0px 0px 12px;
   padding: 8px 20px;
   background-color: white;
-  height: 100%;
   width: 100%;
+  box-sizing: border-box;
+}
+
+@media(width < 700px){
+  .type-container{
+    flex-direction: column;
+  }
+
+  .info-container{
+    margin: 0px 12px 0px;
+    padding: 8px 12px;
+    width: calc(100% - 24px);
+  }
 }
 
 .color-options{
@@ -48,7 +65,7 @@ h1{
 
 .color-selector-section{
   display: flex;
-  margin: 1.5rem 0rem;
+  margin: 1.2rem 0rem;
   gap: 1.25rem;
 }
 
@@ -61,7 +78,7 @@ h1{
   background-color: rgb(230, 230, 230);
 }
 
-input[type="color"]{
+.color-container input[type="color"]{
   border: 1px solid black;
   padding: 0px;
   width: 2.5rem;
@@ -69,9 +86,19 @@ input[type="color"]{
   outline: none;
 }
 
+.gradient-container{
+  display: flex;
+  align-items: center;
+  margin: 0 0 0.8rem
+}
+
+.gradient-container select{
+  margin-left: 0.5rem;
+  padding: 3px;
+  border-radius: 5px;
+  outline: none;
+}
+
 .gradient-type{
   color: black;
 }
-
-
-

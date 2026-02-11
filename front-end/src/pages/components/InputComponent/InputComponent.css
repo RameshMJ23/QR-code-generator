@@ -1,9 +1,4 @@
 
-.input-name{
-  color: rgb(95, 95, 95);
-  font-weight: bold;
-  margin: 15px 0px 10px;
-}
 
 .input-text-box{
   max-width: 350px;
@@ -15,6 +10,17 @@
   outline: none;
 }
 
-input::placeholder{
-  color: black;
+textarea::placeholder, input::placeholder{
+  color: #000000;
+}
+
+.multi-line-input{
+  max-width: 350px;
+  resize: vertical;
+  padding: 10px;
+  margin: 0 1.5rem 0 0;
+  background-color: rgb(190, 190, 190);
+  border: none;
+  border-radius: 8px;
+  outline: none;
 }

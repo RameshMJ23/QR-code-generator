@@ -1,0 +1,44 @@
+.logo-upload-container{
+  display: flex;
+  align-items: center;
+  margin: 0rem 0;
+  padding: 0;
+  gap: 1rem;
+}
+
+.view-logo-container{
+  display: flex;
+  justify-content: center;
+  height: 100px;
+  width: 100px;
+  background-color: rgb(230, 230, 230);
+  padding: 0.5rem
+}
+
+.add-logo-container{
+  display: flex;
+  flex: 1;
+  color: black;
+  border: 3px dotted black;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+
+.default-logo{
+  flex: 1;
+}
+
+.upload-img-btn{
+  background-color: rgb(60, 60, 239);
+}
+
+.remove-img-btn{
+  background-color: rgb(255, 48, 48);
+}
+
+.logo-preview{
+  width: 90px;
+  object-fit: cover;
+  margin: 0;
+}
